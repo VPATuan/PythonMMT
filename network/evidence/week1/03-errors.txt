@@ -1,0 +1,30 @@
+
+fake.jpg
+HTTP/1.1 415 Unsupported Media Type
+date: Thu, 24 Dec 2026 03:49:37 GMT
+server: uvicorn
+content-length: 55
+content-type: application/json
+vary: Origin
+
+{"detail":"Nội dung không phải ảnh hợp lệ."}
+
+oversized.jpg
+HTTP/1.1 100 Continue
+
+HTTP/1.1 413 Request Entity Too Large
+date: Thu, 24 Dec 2026 03:49:38 GMT
+server: uvicorn
+content-length: 55
+content-type: application/json
+vary: Origin
+
+{"detail":"Tệp vượt giới hạn kích thước."}
+HTTP/1.1 200 OK
+date: Thu, 24 Dec 2026 03:49:38 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+vary: Origin
+
+{"status":"ok"}

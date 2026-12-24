@@ -1,0 +1,9 @@
+Interface: br-7b981caab73d
+Capture filter: tcp port 8000 and host 172.18.0.3 and host 172.18.0.2
+tcpdump: listening on br-7b981caab73d, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+54 packets captured
+54 packets received by filter
+0 packets dropped by kernel
+File name:           network/week2.pcapng
+File type:           pcapng
+Number of packets:   54

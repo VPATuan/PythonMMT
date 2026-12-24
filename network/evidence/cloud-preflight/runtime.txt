@@ -1,0 +1,113 @@
+Local Docker simulation, not a Render deployment.
+ram_bytes=536870912 swap_total_bytes=536870912 nano_cpus=100000000
+{"status":"ok"}
+startup_local_seconds=34
+image status=200 elapsed_s=5.335111
+memory.current: 283652096
+memory.peak: 287019008
+memory.events: low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+cpu.max: 10000 100000
+video status=200 elapsed_s=6.287323
+memory.current: 268566528
+memory.peak: 288169984
+memory.events: low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+cpu.max: 10000 100000
+image counts= {'bus': 1, 'person': 4} processing_ms= 5069.63
+video counts= {'bus': 4, 'person': 16, 'skateboard': 2} processing_ms= 6157.81
+
+Origin https://frontend.example.invalid
+HTTP/1.1 200 OK
+date: Thu, 24 Dec 2026 04:31:07 GMT
+server: uvicorn
+vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network
+access-control-allow-methods: GET, POST
+access-control-max-age: 600
+access-control-allow-headers: Accept, Accept-Language, Content-Language, Content-Type
+access-control-allow-origin: https://frontend.example.invalid
+content-length: 2
+content-type: text/plain; charset=utf-8
+
+OK
+Origin https://other.example.invalid
+HTTP/1.1 400 Bad Request
+date: Thu, 24 Dec 2026 04:31:07 GMT
+server: uvicorn
+vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network
+access-control-allow-methods: GET, POST
+access-control-max-age: 600
+access-control-allow-headers: Accept, Accept-Language, Content-Language, Content-Type
+content-length: 22
+content-type: text/plain; charset=utf-8
+
+Disallowed CORS origin
+concurrent health=200 elapsed_s=0.002793
+concurrent health=200 elapsed_s=0.072268
+concurrent health=200 elapsed_s=0.020114
+concurrent health=200 elapsed_s=0.003249
+concurrent health=200 elapsed_s=0.023797
+concurrent health=200 elapsed_s=0.078491
+concurrent health=200 elapsed_s=0.074437
+concurrent health=200 elapsed_s=0.080565
+concurrent health=200 elapsed_s=0.081642
+concurrent health=200 elapsed_s=0.080555
+concurrent health=200 elapsed_s=0.079567
+concurrent health=200 elapsed_s=0.079393
+concurrent health=200 elapsed_s=0.079126
+boundary video status=200 elapsed_s=62.199527
+boundary video: 36 frames, 180 detections, processing_ms: 61987.7
+memory.current: 306589696
+memory.peak: 342106112
+memory.events: low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+cpu.max: 10000 100000
+rejected image: HTTP 413 {"detail":"Tệp vượt giới hạn kích thước."}
+rejected video: HTTP 413 {"detail":"Video vượt giới hạn thời lượng, khung hình hoặc độ phân giải."}
+Docker health=healthy
+state={"Status":"running","Running":true,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":3279,"ExitCode":0,"Error":"","StartedAt":"2026-12-24T04:30:21.147889251Z","FinishedAt":"0001-01-01T00:00:00Z","Health":{"Status":"healthy","FailingStreak":0,"Log":[{"Start":"2026-12-24T04:30:45.830252265Z","End":"2026-12-24T04:30:50.222934905Z","ExitCode":1,"Output":"Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/local/lib/python3.11/http/client.py\", line 1351, in request\n    self._send_request(method, url, body, headers, encode_chunked)\n  File \"/usr/local/lib/python3.11/http/client.py\", line 1397, in _send_request\n    self.endheaders(body, encode_chunked=encode_chunked)\n  File \"/usr/local/lib/python3.11/http/client.py\", line 1346, in endheaders\n    self._send_output(message_body, encode_chunked=encode_chunked)\n  File \"/usr/local/lib/python3.11/http/client.py\", line 1106, in _send_output\n    self.send(msg)\n  File \"/usr/local/lib/python3.11/http/client.py\", line 1044, in send\n    self.connect()\n  File \"/usr/local/lib/python3.11/http/client.py\", line 1010, in connect\n    self.sock = self._create_connection(\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/socket.py\", line 863, in create_connection\n    raise exceptions[0]\n  File \"/usr/local/lib/python3.11/socket.py\", line 848, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\n"},{"Start":"2026-12-24T04:30:55.22367222Z","End":"2026-12-24T04:31:01.226381042Z","ExitCode":0,"Output":""},{"Start":"2026-12-24T04:31:16.227108649Z","End":"2026-12-24T04:31:21.223387596Z","ExitCode":0,"Output":""},{"Start":"2026-12-24T04:31:36.224154759Z","End":"2026-12-24T04:31:42.631421223Z","ExitCode":0,"Output":""},{"Start":"2026-12-24T04:31:57.633368128Z","End":"2026-12-24T04:32:03.226733502Z","ExitCode":0,"Output":""}]}}
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/yolo/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:10000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:55708 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55724 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55726 - "POST /api/detect/image HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43432 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:55734 - "POST /api/detect/video HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35432 - "OPTIONS /api/detect/image HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35446 - "OPTIONS /api/detect/image HTTP/1.1" 400 Bad Request
+INFO:     172.17.0.1:35460 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35518 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35534 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60156 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:49236 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:49250 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:58022 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:58036 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38268 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:60112 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:60124 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:45868 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:45878 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53534 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:56058 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:56074 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35462 - "POST /api/detect/video HTTP/1.1" 200 OK
+INFO:     172.17.0.1:45790 - "POST /api/detect/image HTTP/1.1" 413 Request Entity Too Large
+INFO:     172.17.0.1:45796 - "POST /api/detect/video HTTP/1.1" 413 Request Entity Too Large

@@ -1,0 +1,62 @@
+[
+    {
+        "Name": "yolo-web_app",
+        "Id": "7b981caab73d1b61160a002febc745dfcf0f22371ca610e8455248857dbe8134",
+        "Created": "2026-12-24T04:12:40.683844145Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "IPRange": "",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "b5925db88aaa1ca30e270fe59b199379f37ba6169d3177c8654093bade53e771",
+            "com.docker.compose.network": "app",
+            "com.docker.compose.project": "yolo-web",
+            "com.docker.compose.version": "2.40.3"
+        },
+        "Containers": {
+            "1815687cadf2e7ef728df75b7f71cee89b2d1014bd49d286f83ba0e082392b3c": {
+                "Name": "yolo-web-backend-1",
+                "EndpointID": "869cd09e71c18db07324f673eb71f2f6d9527d1a781e2dd645f76314f0baf42b",
+                "MacAddress": "a6:b6:08:a1:66:9a",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "c71518fb719e8ac38a5e7671c99ce638859e9b14e72f9ffac70458dcdbb7f1ed": {
+                "Name": "yolo-web-frontend-1",
+                "EndpointID": "4943a82571e338eb0f6ee147bb1e561cbcc45b16566b2820b2e98e25f2054304",
+                "MacAddress": "86:88:84:ec:1c:33",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]

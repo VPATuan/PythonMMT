@@ -1,0 +1,22 @@
+NAME                  IMAGE               COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+yolo-web-backend-1    yolo-web-backend    "sh -c 'exec python …"   backend    15 seconds ago   Up 12 seconds (healthy)   8000/tcp
+yolo-web-frontend-1   yolo-web-frontend   "/docker-entrypoint.…"   frontend   3 minutes ago    Up 3 minutes (healthy)    0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+0.0.0.0:8080
+uid=10001(yolo) gid=10001(yolo) groups=10001(yolo)
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                       
+LISTEN 0      2048         0.0.0.0:8000       0.0.0.0:*    users:(("python",pid=1,fd=6))
+LISTEN 0      4096      127.0.0.11:40863      0.0.0.0:*                                 
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+172.18.0.2      backend
+Backend health, Swagger and OpenAPI: PASS
+jpg HTTP 200 {'bus': 1, 'person': 4} 270.26 ms
+jpeg HTTP 200 {'bus': 1, 'person': 4} 88.14 ms
+png HTTP 200 {'bus': 1, 'person': 4} 106.19 ms
+MP4 HTTP 200 {'bus': 4, 'person': 16, 'skateboard': 2} 4 frames
+fake.jpg -> HTTP 415
+oversized.jpg -> HTTP 413
+final-fake.mp4 -> HTTP 415
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Could not connect to server
+Health after invalid requests: HTTP 200
+Host port 8000 is unpublished. No video temporary directories remain.

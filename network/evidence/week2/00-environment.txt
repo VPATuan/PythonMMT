@@ -1,0 +1,66 @@
+6.18.58.1-microsoft-standard-WSL2
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+Original namespaces: net:[4026531833]
+Docker version 29.1.3, build 29.1.3-0ubuntu4.1
+Docker Compose version 2.40.3+ds1-0ubuntu1
+docker compose config --quiet: OK
+name: yolo-web
+services:
+  backend:
+    build:
+      context: /mnt/d/PythonMMT
+      dockerfile: backend/Dockerfile
+    environment:
+      DEFAULT_CONFIDENCE: "0.25"
+      FRONTEND_ORIGIN: ""
+      MAX_IMAGE_PIXELS: "4000000"
+      MAX_OUTPUT_BYTES: "12582912"
+      MAX_UPLOAD_BYTES: "8388608"
+      MAX_VIDEO_FRAMES: "150"
+      MAX_VIDEO_PIXELS: "921600"
+      MAX_VIDEO_SECONDS: "5"
+      PORT: "8000"
+      UVICORN_HOST: 0.0.0.0
+      YOLO_CPU_THREADS: "2"
+      YOLO_MODEL: /opt/models/yolo11n.pt
+    networks:
+      app: null
+    restart: unless-stopped
+  frontend:
+    build:
+      context: /mnt/d/PythonMMT
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+        required: true
+    environment:
+      NGINX_MAX_BODY_SIZE: 9m
+    networks:
+      app: null
+    ports:
+      - mode: ingress
+        target: 80
+        published: "8080"
+        protocol: tcp
+    restart: unless-stopped
+networks:
+  app:
+    name: yolo-web_app
+    driver: bridge
+Engine 29.1.3, kernel 6.18.58.1-microsoft-standard-WSL2, OS Ubuntu 26.04.1 LTS, storage overlay2, cgroups cgroupfs
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+tap0             UNKNOWN        10.0.2.100/24 fe80::8c40:5dff:fe6f:2e72/64 
+docker0          DOWN           172.17.0.1/16 

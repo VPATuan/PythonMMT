@@ -1,0 +1,13 @@
+.venv/
+.idea/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.pt
+results/
+runs/
+.runtime/
+node_modules/
+frontend/dist/

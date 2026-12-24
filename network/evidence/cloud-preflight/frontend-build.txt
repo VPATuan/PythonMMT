@@ -1,0 +1,28 @@
+
+> yolo-web-detection@1.0.0 build
+> vite build --outDir ../.runtime/week4/frontend-cloud --emptyOutDir
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 24 modules transformed.
+rendering chunks...
+computing gzip size...
+../.runtime/week4/frontend-cloud/index.html                   0.52 kB │ gzip:  0.35 kB
+../.runtime/week4/frontend-cloud/assets/index-ClDB5rMC.css    5.35 kB │ gzip:  1.89 kB
+../.runtime/week4/frontend-cloud/assets/index-Cb6CzG2l.js   230.49 kB │ gzip: 72.35 kB
+✓ built in 946ms
+PASS: cloud build has the configured HTTPS origin and Render Free limits.
+
+> yolo-web-detection@1.0.0 build
+> vite build --outDir ../.runtime/week4/frontend-default --emptyOutDir
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 24 modules transformed.
+rendering chunks...
+computing gzip size...
+../.runtime/week4/frontend-default/index.html                   0.52 kB │ gzip:  0.35 kB
+../.runtime/week4/frontend-default/assets/index-ClDB5rMC.css    5.35 kB │ gzip:  1.89 kB
+../.runtime/week4/frontend-default/assets/index-BueqilKE.js   230.46 kB │ gzip: 72.33 kB
+✓ built in 902ms
+PASS: default build retains the 8 MiB limit.

@@ -1,0 +1,28 @@
+* Host localhost:8000 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0*   Trying [::1]:8000...
+*   Trying 127.0.0.1:8000...
+* Established connection to localhost (127.0.0.1 port 8000) from 127.0.0.1 port 55818 
+* using HTTP/1.x
+> POST /api/detect/image HTTP/1.1
+> Host: localhost:8000
+> User-Agent: curl/8.19.0
+> Accept: */*
+> Content-Length: 137617
+> Content-Type: multipart/form-data; boundary=------------------------DO1vywVoTVO63lOLKmmWUu
+> 
+} [65325 bytes data]
+* upload completely sent off: 137617 bytes
+< HTTP/1.1 200 OK
+< date: Thu, 24 Dec 2026 03:49:37 GMT
+< server: uvicorn
+< content-length: 484452
+< content-type: application/json
+< vary: Origin
+< 
+{ [102400 bytes data]
+100 607.4k 100 473.0k 100 134.3k 875.7k 248.7k                              0100 607.4k 100 473.0k 100 134.3k 875.2k 248.6k                              0100 607.4k 100 473.0k 100 134.3k 874.7k 248.4k                              0
+* Connection #0 to host localhost:8000 left intact

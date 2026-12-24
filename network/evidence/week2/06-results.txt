@@ -1,0 +1,5 @@
+Image: {'bus': 1, 'person': 4} processing_ms: 91.41
+Video: {'bus': 4, 'person': 16, 'skateboard': 1} frames: 4 processing_ms: 316.86
+oversized: 413
+No yolo-* temporary video directories remained.
+oversized at NGINX: 413

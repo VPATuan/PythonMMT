@@ -1,0 +1,14 @@
+Engine host network namespace: net:[4026532220]
+br-7b981caab73d  UP             172.18.0.1/16 fe80::ccce:2bff:fe13:7512/64 
+NAME                  IMAGE               COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+yolo-web-backend-1    yolo-web-backend    "sh -c 'exec python …"   backend    About a minute ago   Up About a minute (healthy)   8000/tcp
+yolo-web-frontend-1   yolo-web-frontend   "/docker-entrypoint.…"   frontend   2 minutes ago        Up About a minute (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+uid=10001(yolo) gid=10001(yolo) groups=10001(yolo)
+PyTorch: 2.16.0+cpu CUDA: False
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                       
+LISTEN 0      2048         0.0.0.0:8000       0.0.0.0:*    users:(("python",pid=1,fd=6))
+LISTEN 0      4096      127.0.0.11:41367      0.0.0.0:*                                 
+GET / -> 200
+GET / via Engine tap IP -> 200
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Could not connect to server
+Host port 8000: unreachable

@@ -1,0 +1,10 @@
+Read-only Git and secret-pattern audit
+Branch: master
+Commit count reachable from all refs: 0
+Remotes configured: 0
+Existing staged IDE entries (exclude before initial commit): 6
+Candidate project paths reviewed: 62
+Ignore rules verified: .idea/misc.xml, .env, .env.local, .venv/Scripts/python.exe, .runtime/week4/preflight.sh, frontend/node_modules/react/package.json, frontend/dist/index.html, results/week2-image.json
+.env.example is eligible for commit.
+Known secret pattern matches: 0
+Heuristic scan; no credential values printed. Git history and index were not changed.

@@ -1,0 +1,134 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 916B done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.34kB 0.0s done
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 686B 0.1s done
+#3 DONE 0.1s
+
+#4 [frontend] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#4 DONE 0.9s
+
+#5 [frontend] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#5 CACHED
+
+#6 [backend internal] load metadata for docker.io/library/python:3.11-slim-bookworm
+#6 DONE 0.8s
+
+#7 [frontend internal] load metadata for docker.io/library/node:24-bookworm-slim
+#7 ...
+
+#8 [backend internal] load .dockerignore
+#8 transferring context: 225B 0.1s done
+#8 DONE 0.1s
+
+#9 [backend stage-0 5/8] ADD --checksum=sha256:0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1     --chmod=0444 https://huggingface.co/Ultralytics/YOLO11/resolve/main/yolo11n.pt /opt/models/yolo11n.pt
+#9 DONE 0.0s
+
+#10 [backend stage-0 1/8] FROM docker.io/library/python:3.11-slim-bookworm@sha256:239247b4474bd06f64928957080b8b3f0e6b889288c1d1c9cbe77ad489628254
+#10 DONE 0.0s
+
+#8 [frontend internal] load .dockerignore
+#8 transferring context: 225B 0.1s done
+#8 DONE 0.1s
+
+#11 [backend internal] load build context
+#11 transferring context: 108B 0.1s done
+#11 DONE 0.1s
+
+#12 [backend stage-0 3/8] COPY backend/requirements.txt /app/requirements.txt
+#12 CACHED
+
+#13 [backend stage-0 4/8] RUN --mount=type=cache,target=/root/.cache/pip     python -m pip install -r /app/requirements.txt
+#13 CACHED
+
+#14 [backend stage-0 2/8] RUN apt-get update     && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 iproute2     && rm -rf /var/lib/apt/lists/*     && useradd --create-home --uid 10001 --shell /usr/sbin/nologin yolo
+#14 CACHED
+
+#15 [backend stage-0 5/8] ADD --checksum=sha256:0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1     --chmod=0444 https://huggingface.co/Ultralytics/YOLO11/resolve/main/yolo11n.pt /opt/models/yolo11n.pt
+#15 CACHED
+
+#7 [frontend internal] load metadata for docker.io/library/node:24-bookworm-slim
+#7 DONE 1.0s
+
+#16 [frontend internal] load metadata for docker.io/library/nginx:1.28
+#16 DONE 1.0s
+
+#17 [frontend build 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#17 DONE 0.0s
+
+#18 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.28@sha256:146adea4768b83c607d0bdfa4188464e3da6e0a3ad4475db1d1d8f64f27c29cc
+#18 DONE 0.0s
+
+#19 [frontend internal] load build context
+#19 transferring context: 359B 0.1s done
+#19 DONE 0.2s
+
+#20 [frontend build 4/7] RUN --mount=type=cache,target=/root/.npm npm ci
+#20 CACHED
+
+#21 [frontend stage-1 2/3] COPY frontend/nginx.conf.template /etc/nginx/templates/default.conf.template
+#21 CACHED
+
+#22 [frontend build 7/7] RUN npm run build
+#22 CACHED
+
+#23 [frontend build 3/7] COPY frontend/package.json frontend/package-lock.json ./
+#23 CACHED
+
+#24 [frontend build 5/7] COPY frontend/index.html ./
+#24 CACHED
+
+#25 [frontend build 6/7] COPY frontend/src ./src
+#25 CACHED
+
+#26 [frontend build 2/7] WORKDIR /app
+#26 CACHED
+
+#27 [frontend stage-1 3/3] COPY --from=build /app/dist/ /usr/share/nginx/html/
+#27 CACHED
+
+#28 [frontend] exporting to image
+#28 exporting layers done
+#28 writing image sha256:e1a1cd16a131603d931a44124004564a16b04dbcc7d482a607ff369febc9dfe2 done
+#28 naming to docker.io/library/yolo-web-frontend done
+#28 DONE 0.0s
+
+#29 [frontend] resolving provenance for metadata file
+#29 DONE 0.0s
+
+#30 [backend stage-0 6/8] RUN chmod 0755 /opt/models
+#30 DONE 0.4s
+
+#31 [backend stage-0 7/8] COPY backend/main.py /app/backend/main.py
+#31 DONE 0.0s
+
+#32 [backend stage-0 8/8] WORKDIR /home/yolo
+#32 DONE 0.0s
+
+#33 [backend] exporting to image
+#33 exporting layers done
+#33 writing image sha256:3476a6c8c464dc383d0cdc93b8134b680d07f3c234d66f8d8289466e7921a67b done
+#33 naming to docker.io/library/yolo-web-backend done
+#33 DONE 0.0s
+
+#34 [backend] resolving provenance for metadata file
+#34 DONE 0.0s
+ yolo-web-backend  Built
+ yolo-web-frontend  Built
+ Container yolo-web-backend-1  Recreate
+ Container yolo-web-backend-1  Recreated
+ Container yolo-web-backend-1  Starting
+ Container yolo-web-backend-1  Started
+ Container yolo-web-backend-1  Waiting
+ Container yolo-web-backend-1  Healthy
+ Container yolo-web-frontend-1  Starting
+ Container yolo-web-frontend-1  Started
+ Container yolo-web-backend-1  Waiting
+ Container yolo-web-frontend-1  Waiting
+ Container yolo-web-backend-1  Healthy
+ Container yolo-web-frontend-1  Healthy

@@ -1,0 +1,35 @@
+[
+  {
+    "error": "net::ERR_CACHE_MISS"
+  },
+  {
+    "statusCode": 200,
+    "headers": {
+      "content-length": "484452",
+      "content-type": "application/json",
+      "date": "Thu, 24 Dec 2026 03:49:29 GMT",
+      "server": "uvicorn"
+    }
+  },
+  {
+    "console": "Access to fetch at 'http://localhost:8000/api/detect/image' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+  },
+  {
+    "source": "javascript",
+    "text": "Access to fetch at 'http://localhost:8000/api/detect/image' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+  },
+  {
+    "console": "Failed to load resource: net::ERR_FAILED"
+  },
+  {
+    "error": "net::ERR_FAILED",
+    "corsErrorStatus": {
+      "corsError": "MissingAllowOriginHeader",
+      "failedParameter": ""
+    }
+  },
+  {
+    "source": "network",
+    "text": "Failed to load resource: net::ERR_FAILED"
+  }
+]

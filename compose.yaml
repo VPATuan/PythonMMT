@@ -1,0 +1,41 @@
+name: yolo-web
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      PORT: "8000"
+      UVICORN_HOST: "${UVICORN_HOST:-0.0.0.0}"
+      FRONTEND_ORIGIN: ""
+      YOLO_MODEL: "${YOLO_MODEL:-/opt/models/yolo11n.pt}"
+      YOLO_CPU_THREADS: "${YOLO_CPU_THREADS:-2}"
+      DEFAULT_CONFIDENCE: "${DEFAULT_CONFIDENCE:-0.25}"
+      MAX_UPLOAD_BYTES: "${MAX_UPLOAD_BYTES:-8388608}"
+      MAX_OUTPUT_BYTES: "${MAX_OUTPUT_BYTES:-12582912}"
+      MAX_IMAGE_PIXELS: "${MAX_IMAGE_PIXELS:-4000000}"
+      MAX_VIDEO_PIXELS: "${MAX_VIDEO_PIXELS:-921600}"
+      MAX_VIDEO_SECONDS: "${MAX_VIDEO_SECONDS:-5}"
+      MAX_VIDEO_FRAMES: "${MAX_VIDEO_FRAMES:-150}"
+    restart: unless-stopped
+    networks: [app]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      NGINX_MAX_BODY_SIZE: "${NGINX_MAX_BODY_SIZE:-9m}"
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [app]
+
+networks:
+  app:
+    driver: bridge
+
