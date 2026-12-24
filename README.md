@@ -1,6 +1,6 @@
 # Mini Project YOLO Web Detection
 
-**Sinh viên:** Vũ Phú Anh Tuấn · **MSSV:** 20233703 · **Nghiệm thu:** Local và Docker có minh chứng. Bản Cloud đang chờ triển khai công khai.
+**Sinh viên:** Vũ Phú Anh Tuấn · **MSSV:** 20233703 · **Nghiệm thu:** Local, Docker và hai URL Cloud đã được kiểm thử. Các mục còn mở được ghi trong [bảng nghiệm thu](docs/FINAL_REVIEW.md).
 
 Ứng dụng nhận ảnh hoặc video qua HTTP, chạy YOLO11n đã huấn luyện sẵn trên CPU và trả kết quả có khung bao. Tôi dùng Codex để hỗ trợ viết và rà soát Python/React/Docker, chạy kiểm thử, đọc log và PCAPNG, soạn tài liệu và chuẩn bị vấn đáp. Trạng thái nghiệm thu dựa trên log và capture đã ghi. Đề bài gốc nằm tại [docs/requirements.pdf.pdf](docs/requirements.pdf.pdf).
 
@@ -142,11 +142,13 @@ Compose build thành công trên Docker Engine 29.1.3 tạm trong Ubuntu WSL2. H
 
 | Địa chỉ bàn giao | Trạng thái |
 |---|---|
-| Repo GitHub | Chờ kết nối repo và push nhánh main |
-| Frontend HTTPS | Chờ Static Site deploy trên Render |
-| Backend HTTPS /health | Chờ Docker Web Service deploy trên Render |
+| Repo GitHub | [VPATuan/PythonMMT](https://github.com/VPATuan/PythonMMT) |
+| Frontend HTTPS | [visiondetect-web.onrender.com](https://visiondetect-web.onrender.com) |
+| Backend HTTPS /health | [visiondetect-api.onrender.com/health](https://visiondetect-api.onrender.com/health) |
 
-Profile Render Free giữ cả ảnh và video, với tối đa 4 MiB mỗi tệp, ảnh 1,5 triệu pixel và video 3 giây, 36 khung, 307.200 pixel mỗi khung. Build Static Site với `VITE_LIMIT_PROFILE=render-free` để giao diện hiển thị các mốc đó. Thiết lập `VITE_API_URL` và `FRONTEND_ORIGIN` theo hai URL do Dashboard cấp.
+Theo thông tin Dashboard do sinh viên xác nhận, dịch vụ chạy gói Free ở Singapore với 0,1 CPU, 512 MB RAM, `PORT=10000`, Auto Deploy On Commit và commit `651966f`. Frontend dùng `VITE_API_URL=https://visiondetect-api.onrender.com`; Backend cho phép origin `https://visiondetect-web.onrender.com`.
+
+Hồ sơ giới hạn đề xuất cho Render Free là 4 MiB mỗi tệp, ảnh 1,5 triệu pixel và video 3 giây, 36 khung, 307.200 pixel mỗi khung. Đây là cấu hình khuyến nghị trong hướng dẫn. Phép thử live thấy video 4 giây được chấp nhận, video 8 giây và tệp 8 MiB + 1 byte bị từ chối. Tệp thử 4 MiB + 1 byte đi tới bước kiểm tra nội dung và trả 415, nên chưa thể ghi 4 MiB là mức thực thi live. Dùng mẫu 1 giây khi demo và đối chiếu giới hạn trên Dashboard với profile giao diện. [Nghiệm thu Cloud](NETWORK.md#tuần-3-cloud-và-demo)
 
 ### Kiểm tra cấu hình trước triển khai
 
@@ -183,7 +185,7 @@ if (!(Test-Path results/week1-input.mp4)) {
 ## Hồ sơ nộp và hướng cải tiến
 
 - [Sơ đồ Local, Docker và Cloud](docs/ARCHITECTURE.md) ghi giao thức, địa chỉ, cổng và chiều dữ liệu.
-- [Phân tích 15 câu mạng](NETWORK.md) và [capture Docker Tuần 2](network/week2.pcapng). URL Cloud và capture HTTPS Tuần 3 còn chờ kiểm chứng.
+- [Phân tích 15 câu mạng](NETWORK.md), [capture Docker Tuần 2](network/week2.pcapng) và [capture HTTPS Tuần 3](network/week3.pcapng).
 - [Bảng nghiệm thu theo rubric](docs/FINAL_REVIEW.md), [tự đánh giá cá nhân](docs/SELF_ASSESSMENT.md), [kịch bản demo 10 phút](docs/DEMO_10_MIN.md) và [câu hỏi vấn đáp](docs/VIVA_QUESTIONS.md).
 
 Một hướng cải tiến là benchmark YOLO11n với ONNX CPU ở độ phân giải khác nhau để cùng đo thời gian xử lý, RAM và chất lượng phát hiện trên một bộ tệp cố định. Video dài hoặc nhiều frame dùng nhiều thời gian CPU hơn. Chọn video ngắn cho demo và ghi số frame cùng số đo thời gian. Kết quả có thể bỏ sót hoặc nhận nhầm đối tượng. Confidence giúp người dùng lọc các phát hiện.

@@ -1,0 +1,71 @@
+24/12/2026 · Prompt 07 · trích kết quả dòng lệnh và Edge/CDP
+
+Pytest dùng trọng số YOLO hiện có và chạy toàn bộ backend/tests
+......                                                                   [100%]
+6 passed in 10.05s
+
+Git ls-remote refs/heads/main
+651966f04e2fa24e7554406c761ba293b91d25ce refs/heads/main
+
+Docker Desktop
+docker compose ps: backend healthy, frontend healthy
+backend 8000/tcp; frontend 0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+yolo-web_app: 172.18.0.0/16, gateway 172.18.0.1
+backend 172.18.0.2/16; frontend 172.18.0.3/16
+getent hosts backend: 172.18.0.2 backend
+resolv.conf: nameserver 127.0.0.11
+nginx -t: configuration file test is successful
+uid=10001(yolo) gid=10001(yolo) groups=10001(yolo)
+http://127.0.0.1:8000/health từ container Backend: {"status":"ok"}
+
+Edge qua Docker và Cloud, cùng ảnh và video mẫu
+http://localhost:8080 image 200 count=5
+http://localhost:8080 video 200 count=22 frames=4
+https://visiondetect-web.onrender.com image 200 count=5
+https://visiondetect-web.onrender.com video 200 count=22 frames=4
+
+API HTTP trực tiếp, confidence multipart 0.26
+Cloud ảnh 200, 5 phát hiện (1 bus, 4 person), 877.50 ms
+Cloud video 200, 21 lượt phát hiện, 4 frame, 1 giây, 3449.05 ms
+Docker ảnh 200, 5 phát hiện, 420.04 ms
+Docker video 200, 21 lượt phát hiện, 4 frame, 1 giây, 582.60 ms
+Hai môi trường: JPG giả 415, tệp 8388609 byte 413, video 8 giây 413
+Hai môi trường: confidence=0.90 trả 200, 1 phát hiện với confidence 0.9401523470878601
+Hai môi trường: confidence=1.1 trả 422, loc=["body","confidence"]
+Cloud video 4 giây trả 200, 32 khung, 23668.46 ms
+Cloud tệp thử 4194305 byte trả 415, detail "Nội dung không phải ảnh hợp lệ."
+Cloud video 8 giây trả 413, x-render-origin-server: uvicorn
+detail "Video vượt giới hạn thời lượng, khung hình hoặc độ phân giải."
+
+HTTPS và CORS Cloud
+GET /health 200 {"status":"ok"}; Frontend / 200
+Server: cloudflare; x-render-origin-server: uvicorn
+ALPN: http/1.1; TLSv1.3 TLS_AES_256_GCM_SHA384 (Python ssl)
+Issuer: C=US, O=Google Trust Services, CN=WE1
+Validity UTC: 2026-11-19 21:53:13 to 2027-02-17 22:53:10
+OPTIONS curl origin hợp lệ: 200; origin đối chứng: 400 Disallowed CORS origin
+Edge Network.requestWillBeSent: OPTIONS /api/detect/image?cors_lab=1798094772254
+Origin: https://visiondetect-web.onrender.com
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type
+Edge Network.responseReceived: 200
+access-control-allow-origin: https://visiondetect-web.onrender.com
+access-control-allow-methods: GET, POST
+access-control-allow-headers: Accept, Accept-Language, Content-Language, Content-Type
+access-control-max-age: 600
+POST JSON theo sau trả 422 vì endpoint đòi multipart.
+
+Hai mẫu health liền nhau, chưa xác nhận trạng thái spin-down
+namelookup connect appconnect starttransfer total (giây)
+0.069408 0.099893 0.269476 0.488798 0.493749
+0.007551 0.244325 0.291013 0.376971 0.377017
+
+Capture WSL, eth0, ngày 24/12/2026
+Truy vấn A visiondetect-api.onrender.com qua 1.1.1.1:53, source port 49358
+curl --http1.1 --local-port 49357 --resolve visiondetect-api.onrender.com:443:216.24.57.16 -F 'file=@results/20233703_test.jpg;type=image/jpeg' -F 'confidence=0.26' https://visiondetect-api.onrender.com/api/detect/image
+HTTP=200 uploaded=137735 remote=216.24.57.16 localport=49357
+count=5 counts={bus:1,person:4} processing_ms=791.18
+386 packets captured, 0 packets dropped by kernel
+capinfos: week2.pcapng 54 packets; week3.pcapng 386 packets
+TShark week3: DNS 1–2; TCP flags SYN 3, SYN/ACK 4, ACK 5; ClientHello/SNI 6; ServerHello 8.
+TShark outside expected traffic: week2 0, week3 0.

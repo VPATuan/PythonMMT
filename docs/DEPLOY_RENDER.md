@@ -1,6 +1,6 @@
 # Đưa dự án lên GitHub và Render
 
-Trạng thái hiện tại và bằng chứng kiểm thử nằm trong [checklist](REQUIREMENTS_CHECKLIST.md). Các giá trị URL trong hướng dẫn phải lấy từ Dashboard sau khi dịch vụ được tạo.
+Triển khai hiện hành dùng [Frontend](https://visiondetect-web.onrender.com) và [Backend](https://visiondetect-api.onrender.com/health). Cấu hình dưới đây dùng để tái lập. Đối chiếu kết quả live với [nghiệm thu](FINAL_REVIEW.md) trước khi áp dụng hoặc mô tả giới hạn.
 
 ## 1. Tạo repo GitHub và đẩy nhánh main
 
@@ -34,7 +34,7 @@ Lệnh `git rm --cached` chỉ lấy cấu hình PyCharm ra khỏi vùng chờ c
 
 Mở [Render Dashboard](https://dashboard.render.com/) và kiểm tra **Billing → Monthly Included Usage**. Theo tài liệu Render, Web Service Free có **512 MB RAM và 0,1 CPU**. Dịch vụ ngủ sau khoảng **15 phút** không có yêu cầu đến và thường mất khoảng **1 phút** để thức dậy. Workspace có **750 giờ Free mỗi tháng**. Hobby công bố **5 GB outbound và 500 phút build chuẩn mỗi tháng** dùng chung. Tệp runtime nằm trên ổ đĩa tạm, còn trọng số nằm trong image.
 
-Render công bố response HTTP có thể kéo dài đến 100 phút. Health check dùng ngưỡng 5 giây cho mỗi lần kiểm tra. Tài liệu được đối chiếu chưa xác nhận giới hạn body riêng áp dụng cho workspace này. Dự án đặt giới hạn upload **4 MiB mỗi tệp** trên cloud và dùng tệp nhỏ để kiểm tra 413. Khi vượt hạn mức workspace, dừng để kiểm tra Billing. Chọn **Free** cho Backend, sử dụng Static Site cho Frontend và giữ chi phí bằng 0.
+Tài liệu Render được tham chiếu cho thông số timeout và health check. Hồ sơ đề xuất giới hạn upload **4 MiB mỗi tệp**. Trang live cho tệp giả 4 MiB + 1 byte đi tới bước kiểm tra nội dung, nên cần đối chiếu Dashboard trước khi ghi đây là mức đang thực thi. Chọn **Free** cho Backend, sử dụng Static Site cho Frontend và giữ chi phí bằng 0.
 
 Nguồn [Render Free](https://render.com/docs/free), [cấu hình CPU/RAM](https://render.com/articles/from-side-project-to-production-scaling-your-first-app), [Pricing](https://render.com/pricing), [HTTP timeout](https://render.com/articles/why-does-my-render-app-time-out-after-30-seconds) và [health check](https://render.com/docs/health-checks).
 

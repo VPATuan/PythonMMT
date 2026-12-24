@@ -262,13 +262,32 @@ flowchart LR
     Backend -->|"Gọi trong cùng tiến trình"| YOLO["YOLO11n CPU"]
 ```
 
-**Trạng thái.** Workspace chưa có URL HTTPS xác nhận của Frontend và Backend. Sáu câu dưới đây có phương pháp đo và kết luận lý thuyết. Bài chạy quota trong Docker chỉ là đối chứng cục bộ cho CORS, kích thước file và thời gian khởi động tiến trình. Chỉ tạo `network/week3.pcapng` khi có upload thật lên ứng dụng Cloud. Xem [hướng dẫn triển khai](docs/DEPLOY_RENDER.md).
+**Nghiệm thu ngày 24/12/2026.** [Frontend](https://visiondetect-web.onrender.com) trả 200 và [Backend health](https://visiondetect-api.onrender.com/health) trả 200 với `{"status":"ok"}`. Các kết quả dưới đây thu từ Windows và Ubuntu WSL2. Các đoạn phương pháp ở sau dùng để tái lập. Xem [hướng dẫn triển khai](docs/DEPLOY_RENDER.md).
+
+| Câu | Quan sát và diễn giải |
+|---|---|
+| 1 · DNS | `Resolve-DnsName` cho cả hai hostname trả CNAME qua `gcp-us-west1-1.origin.onrender.com` rồi `gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net` với TTL quan sát 95 giây, tiếp đến A `216.24.57.16` và `216.24.57.18` với TTL 145 giây. Chuỗi CDN và header `Server: cloudflare` cho thấy IP công khai thuộc tầng edge. Chuỗi DNS này không xác định region của container. TTL là thời gian còn lại tại resolver lúc đo. |
+| 2 · TLS | `curl -v` thương lượng HTTP/1.1 qua ALPN. Chứng chỉ `CN=onrender.com`, issuer Google Trust Services WE1, hiệu lực 2026-11-19 21:53:13 đến 2027-02-17 22:53:10 UTC. Python `ssl` xác nhận TLS 1.3 và `TLS_AES_256_GCM_SHA384`. Với kết nối mới qua TCP và full handshake TLS 1.3, khoảng 2 RTT trước byte HTTP đầu tiên, gồm một RTT TCP và một RTT TLS, bỏ qua DNS và thời gian xử lý. |
+| 3 · CORS | OPTIONS với `Origin: https://visiondetect-web.onrender.com` trả 200, `Access-Control-Allow-Origin` trùng origin, `Access-Control-Allow-Methods: GET, POST` và max-age 600. Origin thử `https://invalid.example` trả 400 `Disallowed CORS origin`, thiếu header Allow-Origin. Hai hostname là hai origin. Docker dùng cùng origin nhờ Nginx. Edge DevTools Protocol cũng ghi nhận OPTIONS 200 với `Access-Control-Request-Headers: content-type`. |
+| 4 · Timing | Hai mẫu liên tiếp lần lượt có `namelookup/connect/appconnect/starttransfer/total` là `0.069408/0.099893/0.269476/0.488798/0.493749` và `0.007551/0.244325/0.291013/0.376971/0.377017` giây. DNS/TCP/TLS/chờ byte đầu tách bằng hiệu giữa các mốc lần lượt là 69,4/30,5/169,6/219,3 ms và 7,6/236,8/46,7/86,0 ms. Chưa xác nhận mẫu đầu sau lúc Render ngủ. Cần đo lại một cặp có trạng thái nghỉ được kiểm chứng. |
+| 5 · Giới hạn | JPG giả trả 415. Ảnh thử 8 MiB + 1 byte và MP4 8 giây trả 413 với JSON `detail` của ứng dụng. Video 8 giây có header `x-render-origin-server: uvicorn` và JSON trùng nhánh validate trong [Backend](backend/main.py#L194), dù response đi qua Cloudflare. Video 4 giây trả 200; tệp giả 4 MiB + 1 byte trả 415 ở bước kiểm tra nội dung. Dashboard/log cần đối chiếu để ghi giới hạn chính xác hiện hành. |
+| 6 · PCAPNG | [Capture Tuần 3](network/week3.pcapng) gồm 386 gói trên `eth0` WSL2. Khung 1–2 là truy vấn và phản hồi DNS `visiondetect-api.onrender.com` qua `1.1.1.1:53`; khung 3–5 là bắt tay TCP từ `172.19.11.49:49357` tới `216.24.57.16:443`; khung 6 là ClientHello có SNI, khung 8 là ServerHello. Upload HTTP 200 với 137.735 byte body multipart, ảnh `20233703_test.jpg`, 5 phát hiện và 791,18 ms xử lý YOLO. Tên ảnh lấy từ lệnh upload phía client. Trên đường truyền, có thể quan sát DNS thường, IP/cổng, SNI trong phiên này, kích thước và thời điểm gói. HTTP POST, tên ảnh và JSON nằm trong TLS; chúng đọc được trực tiếp trong capture Docker HTTP Tuần 2. |
+
+Kiểm tra phạm vi bằng TShark trên bản đã nộp trả về 0 dòng ngoài truy vấn DNS và luồng TCP upload:
+
+```bash
+tshark -r network/week3.pcapng \
+  -Y 'not (dns.qry.name == "visiondetect-api.onrender.com" or (ip.addr == 216.24.57.16 and tcp.port == 49357 and tcp.port == 443))' \
+  -T fields -e frame.number
+```
+
+Xem [trích log nghiệm thu](network/evidence/final/prompt07.txt). Để chụp preflight trong Edge, mở Frontend, nhấn F12, vào **Network**, bật **Preserve log**, rồi chạy lệnh `fetch` ở câu T3.3 trong **Console**. Lọc theo `method:OPTIONS`, chọn request có `cors_lab` và chụp **Headers** với `Origin`, `Access-Control-Request-Method` và `Access-Control-Allow-Origin`.
 
 Sau khi deploy, điền URL tại đây trong shell Bash. Dùng hostname thực tế để quan sát DNS, SNI và chứng chỉ.
 
 ```bash
-FRONT_ORIGIN='https://TEN_FRONTEND.onrender.com'
-BACK_ORIGIN='https://TEN_BACKEND.onrender.com'
+FRONT_ORIGIN='https://visiondetect-web.onrender.com'
+BACK_ORIGIN='https://visiondetect-api.onrender.com'
 FRONT_HOST=${FRONT_ORIGIN#https://}
 BACK_HOST=${BACK_ORIGIN#https://}
 mkdir -p network/evidence/week3
@@ -294,8 +313,8 @@ curl -sS -o /dev/null -w 'remote_ip=%{remote_ip} remote_port=%{remote_port}\n' "
 ```
 
 6. **Đọc output.** Trong ANSWER, các cột thường là tên, TTL, lớp IN, loại và giá trị. Ghi toàn bộ chuỗi alias và IP mà curl thực sự kết nối, rồi đối chiếu hostname cấp trên Dashboard và tài liệu định tuyến của nền tảng. Bản ghi DNS riêng lẻ không xác định được tiến trình nào trực tiếp chạy Uvicorn.
-7. **Minh chứng thực tế · chưa kiểm chứng Cloud.** Cần `01-dns.txt`, hai hostname thực và IP kết nối từ curl. [Render Web Services](https://render.com/docs/web-services) · [Render Static Sites](https://render.com/docs/static-sites)
-8. **Kết luận.** Mô hình dự kiến là trình duyệt kết nối endpoint công khai của nền tảng. Loại bản ghi, TTL và IP của dự án phải ghi từ phép đo thực.
+7. **Minh chứng thực tế.** Hai hostname, TTL và IP được ghi trong bảng nghiệm thu Tuần 3. [Render Web Services](https://render.com/docs/web-services) · [Render Static Sites](https://render.com/docs/static-sites)
+8. **Kết luận.** Hai hostname phân giải đến tầng edge công khai.
 9. **Vấn đáp.** Tại sao hai resolver trả cùng địa chỉ nhưng TTL khác nhau?
 
 ### T3.2. TCP, TLS, chứng chỉ và ALPN
@@ -317,7 +336,7 @@ openssl x509 -in network/evidence/week3/02-openssl.txt -noout -subject -issuer -
 ```
 
 6. **Đọc output.** Tìm phiên bản TLS và cipher, `issuer`, `notBefore`/`notAfter` và `ALPN`. Ưu tiên curl để kết luận HTTP thực sự dùng giao thức gì. So sánh hostname với SAN nếu cần. Không dùng `-k` khi đo xác thực.
-7. **Minh chứng thực tế · chưa kiểm chứng Cloud.** Chưa có log TLS/CA/ALPN của hostname dự án. [TLS 1.3 RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html)
+7. **Minh chứng thực tế.** Phiên bản TLS, cipher, CA, hạn chứng chỉ và ALPN được ghi trong bảng nghiệm thu Tuần 3. [TLS 1.3 RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html)
 8. **Kết luận.** Hai RTT là dự đoán có giả thiết. Phiên bản, CA, thời hạn, cipher và ALPN vẫn cần đo.
 9. **Vấn đáp.** SNI và ALPN giúp server trả lời hai câu hỏi khác nhau như thế nào?
 
@@ -332,7 +351,7 @@ openssl x509 -in network/evidence/week3/02-openssl.txt -noout -subject -issuer -
 5. **Lệnh thực nghiệm.** Mở DevTools → Network tại Static Site thật. Trong Console, thay URL rồi chạy dòng JavaScript. Dùng query riêng để phân biệt lượt thử. Curl dưới đây là đối chứng trực tiếp, không thay cho ảnh DevTools.
 
 ```javascript
-fetch('https://TEN_BACKEND.onrender.com/api/detect/image?cors_lab=' + Date.now(), {
+fetch('https://visiondetect-api.onrender.com/api/detect/image?cors_lab=' + Date.now(), {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}'
 })
 ```
@@ -344,11 +363,21 @@ curl -i -X OPTIONS -H "Origin: $FRONT_ORIGIN" \
 ```
 
 6. **Đọc output.** Trong request OPTIONS, đọc `Origin` và các header Request. Trong response, kiểm tra `Allow-Origin` trùng đúng origin Frontend, quyền POST và content-type. Chụp tab Headers của OPTIONS. Cuối cùng upload FormData từ giao diện bằng ảnh thật để xác nhận luồng bình thường.
-7. **Minh chứng thực tế · có đối chứng Local, chưa kiểm chứng Cloud.** Docker mô phỏng đã trả OPTIONS 200 cho origin cho phép và 400 cho origin khác. Ảnh DevTools cũ là thí nghiệm Local. [Log mô phỏng](network/evidence/cloud-preflight/runtime.txt) · [CORS Local](network/evidence/week1/cors-devtools.png)
-8. **Kết luận.** CORS dự kiến cấp quyền đọc cho đúng Frontend. Cần OPTIONS và ảnh DevTools từ hai hostname thật để nghiệm thu câu này.
+7. **Minh chứng thực tế.** Curl và sự kiện Network của Edge ghi nhận OPTIONS trên Cloud. [Log nghiệm thu](network/evidence/final/prompt07.txt) · [CORS Local](network/evidence/week1/cors-devtools.png)
+8. **Kết luận.** API cấp quyền cho origin HTTPS của Frontend. Có thể chụp thêm ảnh panel Headers để trình bày trong demo.
 9. **Vấn đáp.** Tại sao không thấy OPTIONS khi upload FormData không tự đặt header tùy chỉnh?
 
 ### T3.4. Cold start, warm request và các mốc curl
+
+Trước khi đo, đóng tab ứng dụng và dừng các request thăm dò Backend. Khi Dashboard/Logs cho thấy dịch vụ đã ngủ, chạy hai lượt liên tiếp trong PowerShell và lưu cả hai dòng cùng thời điểm đánh thức:
+
+```powershell
+1..2 | ForEach-Object {
+    curl.exe -sS --max-time 180 -o NUL -w "HTTP=%{http_code} DNS=%{time_namelookup} CONNECT=%{time_connect} TLS=%{time_appconnect} TTFB=%{time_starttransfer} TOTAL=%{time_total}\n" https://visiondetect-api.onrender.com/health
+}
+```
+
+Nếu lượt đầu trả trang chờ hoặc trạng thái khác 200, ghi riêng rồi tiếp tục đến khi health trả JSON `{"status":"ok"}`. Lượt warm là lần gọi ngay sau khi health đã sẵn sàng.
 
 > 4. Đo thời gian bằng curl -o /dev/null -s -w "%{time_namelookup} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total}\n" cho một request /health sau khi dịch vụ nghỉ lâu và cho một request ngay sau đó. Tách thời gian DNS, TCP, TLS và thời gian chờ server. Khởi động nguội làm chậm ở giai đoạn nào?
 
@@ -384,7 +413,7 @@ done
 ```
 
 6. **Đọc output.** DNS = `namelookup`, TCP = `connect − namelookup`, TLS = `appconnect − connect`, chờ byte đầu sau TLS = `starttransfer − appconnect`, nhận nốt body = `total − starttransfer`. Khoảng chờ gồm cả thời gian gửi GET, truyền qua mạng, proxy và Backend. Chỉ so sánh khi hiểu mỗi body là JSON health hay trang chờ.
-7. **Minh chứng thực tế · có đối chứng Local, chưa kiểm chứng Cloud.** Container local sẵn sàng sau 34 giây dưới quota mô phỏng. Số này không đo DNS/TLS edge hay việc Render đánh thức instance. [Log Docker](network/evidence/cloud-preflight/runtime.txt) · [Render Free](https://render.com/docs/free) · [Định nghĩa mốc curl](https://curl.se/docs/manpage.html)
+7. **Minh chứng thực tế.** Đã tách các pha của hai lần gọi HTTPS liền nhau. Cần xác nhận instance ngủ từ Dashboard/Logs trước khi lấy mẫu cold. Số 34 giây là lần khởi động container cục bộ có mô phỏng quota. [Log Docker](network/evidence/cloud-preflight/runtime.txt) · [Render Free](https://render.com/docs/free) · [Định nghĩa mốc curl](https://curl.se/docs/manpage.html)
 8. **Kết luận.** Chưa có phép so sánh cold–warm thực trên Cloud. Khi đo, xác định phần tăng lớn nhất bằng hiệu các mốc thay vì nhìn riêng tổng thời gian.
 9. **Vấn đáp.** Cùng TTFB tăng 30 giây, cách nào phân biệt chậm ở DNS và chậm ở khởi động service?
 
@@ -406,7 +435,7 @@ curl -i --max-time 180 -F 'file=@results/cloud-too-long.mp4' "$BACK_ORIGIN/api/d
 ```
 
 6. **Đọc output.** Lấy mã HTTP cuối, content type, header nhận dạng và `detail`. So khớp endpoint, thời điểm và status trong Logs. `curl --max-time 180` là giới hạn phép đo phía client. Lỗi hết thời gian ở client không tự chứng minh proxy đã trả HTTP 504.
-7. **Minh chứng thực tế · có đối chứng Local, chưa kiểm chứng Cloud.** Docker mô phỏng trả hai HTTP 413 JSON và ghi cả hai request. Video hợp lệ sát giới hạn 36 khung trả 200 trong khoảng 62,20 giây. [Log mô phỏng](network/evidence/cloud-preflight/runtime.txt) · [Tài liệu timeout Render](https://render.com/articles/why-does-my-render-app-time-out-after-30-seconds)
+7. **Minh chứng thực tế.** Bảng nghiệm thu ghi các phản hồi Cloud 413 và sự khác biệt với hồ sơ 3 giây/4 MiB. Bài Docker mô phỏng là phép đối chứng riêng. [Log mô phỏng](network/evidence/cloud-preflight/runtime.txt) · [Tài liệu timeout Render](https://render.com/articles/why-does-my-render-app-time-out-after-30-seconds)
 8. **Kết luận.** Đối chứng xác nhận cơ chế FastAPI. Tầng sinh lỗi thực tế trên Internet chỉ kết luận sau khi có response và logs Cloud.
 9. **Vấn đáp.** Nếu gặp 413 HTML từ edge và hoàn toàn không thấy request trong log ứng dụng, còn cần kiểm tra điều gì trước khi kết luận?
 
@@ -441,7 +470,7 @@ capinfos -t -c network/week3.pcapng
 ```
 
 6. **Đọc output.** Dùng `tcp.stream eq N`, `tcp.flags.syn == 1`, `tls.handshake.type == 1` và `tls.handshake.type == 2` để chỉ ra handshake. Mở extension server_name nếu quan sát được. Với DNS riêng, dùng `dns.qry.name == "TEN_BACKEND"`. Nếu không có DNS hay SNI thật, ghi điều đó và phạm vi capture. Quan sát địa chỉ, cổng, thời điểm, kích thước và metadata handshake hiện hữu.
-7. **Minh chứng thực tế · chưa kiểm chứng Cloud.** Có [week2.pcapng](network/week2.pcapng) với HTTP nội bộ dạng rõ. Chưa có `week3.pcapng` của ứng dụng. Sau khi chạy, đối chiếu log curl phía client với luồng TLS để chứng minh tệp đã dùng.
+7. **Minh chứng thực tế.** Đối chiếu [HTTP Tuần 2](network/week2.pcapng) với [HTTPS Tuần 3](network/week3.pcapng) và bảng số khung ở đầu phần này. Dùng metadata upload phía client để xác nhận tên tệp đã gửi.
 8. **Kết luận.** Capture Tuần 2 đọc được multipart và JSON vì luồng upstream dùng HTTP. Với TLS, tên tệp, URL path, header HTTP và body là dữ liệu được bảo vệ. SNI thấy được hay không tùy phiên và cấu hình. Tên tệp được chứng minh bằng log phía client.
 9. **Vấn đáp.** Nếu thấy TCP và ClientHello mà không có DNS, tại sao vẫn chưa đủ để kết luận trình duyệt không dùng DNS?
 

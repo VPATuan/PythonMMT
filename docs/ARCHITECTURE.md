@@ -46,7 +46,7 @@ flowchart LR
 
 IP bridge trong hình là số quan sát được ở lượt đo Tuần 2 và có thể thay đổi khi tái tạo container. Nginx dùng tên `backend`. Luật DNAT được ghi ở Engine host và kết nối qua địa chỉ tap của Engine đã làm bộ đếm tăng. Lượt upload qua loopback vẫn đi qua cơ chế publish của Engine. Port 8000 dùng nội bộ. [Inspect](../network/evidence/week2/01-network-inspect.json) · [DNAT](../network/evidence/week2/04-nat.txt) · [Capture bridge](../network/week2.pcapng)
 
-## 3. Cloud Render dự kiến
+## 3. Cloud Render
 
 ```mermaid
 flowchart LR
@@ -54,15 +54,15 @@ flowchart LR
     R["Render · build và deploy"]
     B["Browser · IP client"]
     N["Resolver DNS · IP theo mạng client"]
-    S["Render Static Site/CDN · IP public chưa đo"]
-    E["Render Edge Web Service · IP public chưa đo"]
+    S["visiondetect-web.onrender.com · CDN · 216.24.57.16 / .18"]
+    E["visiondetect-api.onrender.com · edge · 216.24.57.16 / .18"]
     A["Docker Backend · IP private động · 0.0.0.0:PORT mặc định 10000"]
     Y["YOLO11n CPU · trong tiến trình"]
     G -.->|"HTTPS/TCP 443 · mã và sự kiện deploy"| R
     R -.->|"Đưa bundle lên CDN"| S
     R -.->|"Đưa image vào Web Service"| A
     B -->|"DNS · máy đo có thể dùng UDP/TCP 53"| N
-    N -.->|"A/AAAA/CNAME · ghi sau khi deploy"| B
+    N -.->|"CNAME và A · TTL theo resolver"| B
     B -->|"HTTPS/TCP 443 · GET bundle khi dùng TCP"| S
     S -.->|"HTTPS/TCP 443 · HTML và JavaScript"| B
     B -->|"HTTPS/TCP 443 · POST multipart khi dùng TCP"| E
@@ -73,5 +73,5 @@ flowchart LR
     E -.->|"HTTPS/TCP 443 · JSON + CORS origin Frontend"| B
 ```
 
-Hai hostname HTTPS thường khác origin. Edge xử lý TLS, còn Uvicorn phục vụ HTTP trên cổng `PORT`. IP/hostname công khai và giao thức thực tế của dịch vụ phải ghi sau khi deploy. Phép đo Tuần 3 chủ động dùng HTTPS trên TCP để thấy TCP và phân tích TLS. DNS có thể đi qua cache hoặc resolver mã hóa. [Hướng dẫn deploy](DEPLOY_RENDER.md) · [Kế hoạch phân tích mạng](../NETWORK.md#tuần-3-cloud-và-demo)
+Hai hostname HTTPS là hai origin. Edge xử lý TLS, còn Uvicorn phục vụ HTTP trên cổng `PORT=10000` theo cấu hình Dashboard do sinh viên cung cấp. Các IP công khai là kết quả DNS tại thời điểm đo. Capture thật đi từ WSL `172.19.11.49:49357` tới edge `216.24.57.16:443`; IP nội bộ của container Render chưa được đo. Phép đo Tuần 3 dùng HTTPS trên TCP. [Hướng dẫn deploy](DEPLOY_RENDER.md) · [Phân tích mạng](../NETWORK.md#tuần-3-cloud-và-demo)
 

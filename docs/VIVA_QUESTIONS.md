@@ -1,6 +1,6 @@
 # Vấn đáp Mạng máy tính · YOLO Web Detection
 
-Trả lời theo thứ tự **khái niệm → cơ chế → vị trí trong dự án → bằng chứng**. Các số liệu Docker là của một lần chạy có lưu capture. Các câu Cloud mô tả kiến trúc dự kiến và phương pháp đo, trừ phần đối chứng Docker được nêu rõ.
+Trả lời theo thứ tự **khái niệm → cơ chế → vị trí trong dự án → bằng chứng**. Đối chiếu số liệu và khung gói với [NETWORK.md](../NETWORK.md#tuần-3-cloud-và-demo). Hai mẫu health liên tiếp chưa xác nhận cold start.
 
 ## Cơ bản
 
@@ -39,7 +39,7 @@ Trả lời theo thứ tự **khái niệm → cơ chế → vị trí trong d�
 27. **Băng thông và thông lượng khác thế nào?** Băng thông là công suất danh định. Thông lượng là lượng hữu ích truyền được trên một đơn vị thời gian. 20 MB là 160 Mb, nên 10 Mb/s và 100 Mb/s cho ước tính 16 giây và 1,6 giây theo giả thiết lý tưởng.
 28. **Nếu phiên bản mới lỗi thì rollback ra sao?** Trên Render dùng bản deploy gần đây còn artifact hoặc đưa nhánh main về phiên bản tốt bằng commit revert. Kiểm tra lại biến cấu hình, `/health`, CORS và ảnh/video. Dự án có hướng dẫn, thao tác rollback Cloud chưa được thực hiện.
 29. **CORS có bảo vệ API trước curl không?** CORS chỉ quyết định quyền đọc response của JavaScript trong trình duyệt. API công khai vẫn nhận HTTP từ client khác. Dự án giới hạn kích thước, số frame, độ phân giải, và gác một lượt inference trong mỗi tiến trình để bảo vệ tài nguyên demo.
-30. **Giới hạn thực tế và hướng cải tiến là gì?** Phép mô phỏng 512 MiB và 0,1 CPU đo video 36 khung khoảng 62 giây, đỉnh cgroup khoảng 326 MiB. Có thể benchmark ONNX CPU hoặc giảm độ phân giải inference rồi so sánh thời gian, RAM và độ chính xác trên cùng tệp. Chưa có số đo Render công khai.
+30. **Giới hạn thực tế và hướng cải tiến là gì?** Video 1 giây trên Render có 4 khung và khoảng 3,45 giây xử lý. Video 4 giây có 32 khung và khoảng 23,67 giây xử lý; mẫu 8 giây bị trả 413. Có thể đo ONNX CPU hoặc giảm độ phân giải inference, rồi so sánh thời gian, RAM và độ chính xác trên cùng tệp.
 
 [15 câu từ đề bài và minh chứng](../NETWORK.md) · [Sơ đồ địa chỉ và giao thức](ARCHITECTURE.md) · [Bảng nghiệm thu](FINAL_REVIEW.md)
 
